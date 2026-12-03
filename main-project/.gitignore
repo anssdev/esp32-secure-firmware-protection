@@ -76,3 +76,20 @@ Desktop.ini
 *.workspace # General workspace files, can be from various tools
 *.suo       # Visual Studio Solution User Options
 *.sln.docstates # Visual Studio
+
+# Cryptographic private keys
+*.key
+*.priv
+*_private.pem
+*private_key*.pem
+
+# ESP32 Secure Boot signing keys
+secure_boot_signing_key.pem
+secure_boot_signing_key*.pem
+
+# ESP32 Flash Encryption keys
+flash_encryption_key*.bin
+
+# Private key directories
+keys/
+private_keys
