@@ -5,18 +5,10 @@
  */
 
 #include <stdio.h>
-#include <inttypes.h>
-#include "sdkconfig.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_chip_info.h"
-#include "esp_flash.h"
-#include "esp_system.h"
 #include "esp_app_desc.h"
-#include "esp_secure_boot.h"
-
-#include "esp_chip_info.h"
-#include "esp_system.h"
 #include "esp_secure_boot.h"
 #include "esp_flash_encrypt.h"
 
@@ -38,14 +30,6 @@ void app_main(void)
 
     printf("Chip model enum: %d\n", chip_info.model);
     printf("Chip revision: %d\n", chip_info.revision);
-
-    printf("ELF SHA-256: ");
-
-    for (size_t i = 0; i < sizeof(app_desc->app_elf_sha256); i++) {
-        printf("%02x", app_desc->app_elf_sha256[i]);
-    }
-
-    printf("\n");
 
     printf("Secure Boot Enabled: %s\n", esp_secure_boot_enabled() ? "yes" : "no");
     printf("Flash Encryption currently: %s\n", esp_flash_encryption_enabled() ? "enabled" : "disabled");
